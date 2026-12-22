@@ -4,6 +4,7 @@ import (
 	"encoding/base32"
 	"encoding/json/v2"
 	"os"
+	"strings"
 )
 
 type Secret struct {
@@ -27,7 +28,8 @@ func LoadFromFile(fileName string) (*[]Secret, error) {
 }
 
 func (s Secret) Base32() (*[]byte, error) {
-	bin, err := base32.StdEncoding.DecodeString(s.Key)
+	enc := base32.StdEncoding.WithPadding(base32.NoPadding)
+	bin, err := enc.DecodeString(strings.ToUpper(s.Key))
 	if err != nil {
 		return nil, err
 	}
