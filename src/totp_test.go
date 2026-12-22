@@ -51,7 +51,7 @@ func TestTOTP_Calc(t1 *testing.T) {
 				timeStep: 30,
 			}
 
-			secret := Secret(tt.args.secret)
+			secret := Secret{Key: tt.args.secret}
 			bin, err := secret.Base32()
 			if err != nil {
 				t1.Error(err)

@@ -13,7 +13,7 @@ lint:
 	goenv exec go vet ./...
 
 init:
-	cp data/secret.sample.txt data/secret.txt
+	cp data/secrets.sample.json data/secrets.json
 
 init-linux:
 	if [ -e main ]; then \
