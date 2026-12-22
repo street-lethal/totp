@@ -16,7 +16,7 @@ make init
   ```
   
 ```shell
-vi data/secret.txt
+vi data/secrets.json
 ```
 
 ## 実行例
